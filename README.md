@@ -2,6 +2,8 @@
 
 Student Perks is a static directory of student subscriptions, software licenses, cloud credits, and school-sponsored access. The directory opens in the United States view. Use **Region** to include other countries or browse all regions.
 
+[Browse the live Student Perks directory](https://jordan2139.github.io/student-perks/).
+
 ## Run locally
 
 Use Node.js 22 or newer. The site and its validation scripts have no package dependencies.
@@ -31,7 +33,7 @@ Open [the directory under the project path](http://127.0.0.1:8001/student-perks/
 4. Open the reported URL. Search for an offer, open its details, reload its share link, save it, and check the repository and issue links. Add the real Pages URL to `canonical` in [assets/config.js](assets/config.js) once it is known.
 5. Update the catalog through reviewed pull requests. Follow the contributor guide for source checks and archival. [Contributor guide](CONTRIBUTING.md)
 
-The Pages URL and repository URL are unset in the initial configuration. The footer and details show repository and report links once a repository is configured.
+The footer and offer details use the configured repository URL for issue reports. Update both URLs in [assets/config.js](assets/config.js) if you publish a copy of the site.
 
 ## Catalog behavior
 
