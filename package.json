@@ -1,0 +1,12 @@
+{
+  "name": "student-perks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-catalog.mjs",
+    "test": "node --test scripts/test-filters.mjs",
+    "audit": "node scripts/check-links.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

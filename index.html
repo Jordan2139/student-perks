@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find and compare verified student subscriptions, free software and campus benefits. Check eligibility and go straight to the provider.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Student Perks — The student offer directory">
+  <meta property="og:description" content="Find student subscriptions, free software and campus benefits with official sources.">
+  <meta name="color-scheme" content="light dark">
+  <title>Student Perks — The student offer directory</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results-title">Skip to offers</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="wordmark" href="./" id="home-link">
+        <span class="wordmark-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11V5h6l10 10-5 5L4 11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.6" cy="8.4" r="1.15" fill="currentColor"/></svg></span>
+        <span data-site-name>Student Perks</span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="./" id="browse-link" aria-current="page">Browse</a>
+        <a href="?view=saved" id="saved-link">Saved <span id="saved-count" hidden></span></a>
+        <a href="#verification" class="guide-link">How it works</a>
+      </nav>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2 9 9 0 1 0 20.8 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div>
+          <h1 id="hero-title">Being a student pays off.</h1>
+          <p id="hero-description">Find student rates, free software, and benefits you can claim through school.</p>
+        </div>
+        <div class="hero-search">
+          <label class="search-field" for="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="sr-only">Search offers</span>
+            <input id="search" type="search" placeholder="Search offers, brands, and benefits" maxlength="200" autocomplete="off" disabled>
+          </label>
+          <div class="catalog-summary" id="catalog-summary"></div>
+        </div>
+      </div>
+    </section>
+    <section class="shell directory" aria-labelledby="results-title">
+      <nav id="categories" class="category-bar" aria-label="Offer categories" hidden></nav>
+      <div class="directory-layout">
+        <aside id="sidebar" class="sidebar" aria-label="Offer filters" hidden>
+          <div class="filter-heading"><h2>Filters</h2><button type="button" class="text-button" id="reset-filters">Reset</button></div>
+          <div id="desktop-filters"></div>
+        </aside>
+        <div class="results">
+          <div class="results-head">
+            <div>
+              <h2 id="results-title" tabindex="-1">Browse offers</h2>
+              <p id="result-count" role="status">Loading catalog…</p>
+            </div>
+            <div class="result-tools" id="result-tools" hidden>
+              <button type="button" class="button outline filter-launch" id="filter-launch">Filters</button>
+              <label class="sort-control" for="sort"><span>Sort by</span>
+                <select id="sort"></select>
+              </label>
+              <button type="button" class="icon-button share-results" id="share-results" aria-label="Share filtered results" title="Share filtered results">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 14 4-4m-5 7-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0m4-3 1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="active-filters" class="chips"></div>
+          <div id="offer-grid" class="offer-grid" aria-busy="true"></div>
+          <div id="empty-state" class="state-box" hidden></div>
+        </div>
+      </div>
+      <noscript><p class="state-box">Enable JavaScript to search and browse the catalog.</p></noscript>
+    </section>
+    <section class="verification" id="verification" aria-labelledby="verification-title">
+      <div class="shell verification-layout">
+        <div><h2 id="verification-title">How verification works</h2><p>Providers confirm enrollment before applying a student rate. Check the offer details for the documents, school access, or renewal steps a provider requires.</p></div>
+        <div><h3>School or provider access</h3><p>Some offers use your school email, an enrollment document, or campus sign-in. For participating-school offers, start with campus IT or your library.</p></div>
+        <div><h3>Verification services</h3><p>Some providers use a service such as <a href="https://www.sheerid.com/shoppers/">SheerID</a>, <a href="https://www.myunidays.com/US/en-US">UNiDAYS</a>, <a href="https://www.studentbeans.com/us">Student Beans</a>, <a href="https://www.id.me/individuals/group-discounts/student">ID.me</a>, or <a href="https://education.github.com/">GitHub Education</a>. Only share requested proof after opening the provider’s official offer.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <div><strong data-site-name>Student Perks</strong><p id="last-updated"></p></div>
+      <div><p>An independent directory. Providers set prices, eligibility, and renewal terms.</p><p>Favorites and theme preferences stay on this device. This site never collects student documents or account information.</p></div>
+      <div id="project-links" class="project-links"></div>
+    </div>
+  </footer>
+  <dialog id="offer-dialog" aria-labelledby="offer-title">
+    <div class="dialog-head">
+      <h2 id="offer-title" tabindex="-1"></h2>
+      <button type="button" class="icon-button close-button" id="close-offer" aria-label="Close offer details">×</button>
+    </div>
+    <div id="offer-details" class="dialog-body"></div>
+  </dialog>
+  <dialog id="filter-dialog" class="filter-dialog" aria-labelledby="filter-title">
+    <div class="dialog-head">
+      <h2 id="filter-title">Filters</h2>
+      <button type="button" class="icon-button close-button" id="close-filters" aria-label="Close filters">×</button>
+    </div>
+    <div class="dialog-body" id="mobile-filters"></div>
+    <div class="dialog-actions">
+      <button type="button" class="button outline" id="clear-mobile">Clear</button>
+      <button type="button" class="button primary" id="apply-mobile">Apply filters</button>
+    </div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head"><h2 id="share-title">Share link</h2><form method="dialog"><button class="icon-button close-button" aria-label="Close share link">×</button></form></div>
+    <div class="dialog-body"><label for="share-url">Copy this address to share</label><input id="share-url" class="share-url" readonly></div>
+  </dialog>
+  <div id="notification" class="toast" role="status" hidden></div>
+</body>
+</html>

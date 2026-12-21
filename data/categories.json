@@ -1,0 +1,21 @@
+{
+  "streaming": "Streaming",
+  "music": "Music & audio",
+  "ai": "AI",
+  "productivity": "Productivity",
+  "development": "Developer tools",
+  "cloud": "Cloud & credits",
+  "design": "Design & creative",
+  "engineering": "Engineering & CAD",
+  "learning": "Learning",
+  "news": "News & research",
+  "shopping": "Shopping memberships",
+  "delivery": "Delivery & rides",
+  "wellness": "Wellness & fitness",
+  "security": "Security & VPN",
+  "telecom": "Telecom & internet",
+  "travel": "Travel memberships",
+  "associations": "Professional associations",
+  "campus": "Campus & library",
+  "other": "Other"
+}

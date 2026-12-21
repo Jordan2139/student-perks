@@ -1,0 +1,628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Student Perks catalog",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/offer"
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "rate": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "period": {
+          "type": "string",
+          "enum": [
+            "month",
+            "year"
+          ]
+        },
+        "regular": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "commitment": {
+          "type": "string",
+          "enum": [
+            "annual",
+            "unspecified"
+          ]
+        }
+      },
+      "required": [
+        "amount",
+        "period",
+        "regular"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "official",
+            "authorized",
+            "institution"
+          ]
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "pricing",
+              "duration",
+              "benefits",
+              "eligibility",
+              "verification",
+              "renewal",
+              "redemption",
+              "deadline",
+              "payment",
+              "restrictions"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "url",
+        "title",
+        "kind",
+        "checkedAt",
+        "supports"
+      ],
+      "additionalProperties": false
+    },
+    "offer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "providerId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 100
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mark": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z]+$"
+        },
+        "secondaryCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benefits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "caveat": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "offerTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "free",
+              "trial",
+              "discount",
+              "campus",
+              "credit",
+              "bundle",
+              "promotion",
+              "preferential"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z]{3}$"
+            },
+            "rates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/rate"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "percentOff": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 100
+            },
+            "discountTerm": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "initial": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "free": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "label",
+                "free"
+              ],
+              "additionalProperties": false
+            },
+            "credit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "exclusiveMinimum": 0
+            },
+            "payment": {
+              "type": "string",
+              "enum": [
+                "required",
+                "not_required",
+                "unknown"
+              ]
+            },
+            "after": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "currency",
+            "rates",
+            "percentOff",
+            "discountTerm",
+            "initial",
+            "credit",
+            "payment",
+            "after",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "duration": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "eligible",
+                "semester",
+                "six_months",
+                "year",
+                "multi_year",
+                "short",
+                "quota",
+                "unknown"
+              ]
+            },
+            "label": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "eligibility": {
+          "type": "object",
+          "properties": {
+            "studentTypes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "college",
+                  "graduate",
+                  "community",
+                  "vocational",
+                  "k12",
+                  "accredited",
+                  "school_dependent",
+                  "age_alternative",
+                  "unknown"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(?:[A-Z]{2}|WORLD|UNKNOWN)$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "age": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "studyLoad": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "restrictions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "individual",
+                  "sponsored",
+                  "educational",
+                  "new_only",
+                  "existing",
+                  "unknown"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "studentTypes",
+            "regions",
+            "age",
+            "studyLoad",
+            "restrictions",
+            "notes"
+          ],
+          "additionalProperties": false
+        },
+        "verification": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "sheerid",
+                "unidays",
+                "student_beans",
+                "idme",
+                "github",
+                "direct",
+                "school",
+                "other",
+                "unknown"
+              ]
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "email",
+                  "id",
+                  "enrollment",
+                  "sso",
+                  "lookup",
+                  "third_party",
+                  "age",
+                  "manual",
+                  "school_access",
+                  "other",
+                  "unknown"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "emailRequired": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "reverifyMonths": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "email",
+                    "id",
+                    "enrollment",
+                    "sso",
+                    "lookup",
+                    "third_party",
+                    "age",
+                    "manual",
+                    "school_access",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "provider",
+            "methods",
+            "emailRequired",
+            "reverifyMonths",
+            "notes",
+            "paths"
+          ],
+          "additionalProperties": false
+        },
+        "renewal": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "reverify",
+              "once",
+              "auto",
+              "manual",
+              "unknown"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "bundle": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "redemption": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "url",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "needs_review",
+            "expired",
+            "withdrawn"
+          ]
+        },
+        "lastVerifiedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "nextReviewAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "redeemBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "featuredRank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "providerId",
+        "provider",
+        "plan",
+        "category",
+        "secondaryCategories",
+        "aliases",
+        "summary",
+        "benefits",
+        "caveat",
+        "offerTypes",
+        "pricing",
+        "duration",
+        "eligibility",
+        "verification",
+        "renewal",
+        "bundle",
+        "redemption",
+        "sources",
+        "status",
+        "lastVerifiedAt",
+        "nextReviewAt",
+        "redeemBy",
+        "featuredRank"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

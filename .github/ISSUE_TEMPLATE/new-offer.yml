@@ -1,0 +1,46 @@
+name: Suggest a student offer
+description: Share a recurring student benefit and its public source
+title: 'Offer suggestion: '
+body:
+  - type: markdown
+    attributes:
+      value: Use public links only. Leave out personal information, account details, credentials, student IDs, and enrollment documents.
+  - type: input
+    id: provider
+    attributes:
+      label: Brand and plan
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Eligible countries
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official offer URL
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Offer type
+      options:
+        - Free while eligible
+        - Free for a fixed term
+        - Recurring student discount
+        - School-sponsored access
+        - Credit or quota
+        - Bundle or other recurring benefit
+    validations:
+      required: true
+  - type: textarea
+    id: eligibility
+    attributes:
+      label: Published eligibility and verification requirements
+  - type: textarea
+    id: notes
+    attributes:
+      label: Renewal, deadline, or other public terms

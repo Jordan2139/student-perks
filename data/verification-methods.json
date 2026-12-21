@@ -1,0 +1,13 @@
+{
+  "providers": {
+    "sheerid": "SheerID", "unidays": "UNiDAYS", "student_beans": "Student Beans",
+    "idme": "ID.me", "github": "GitHub Education", "direct": "Provider-direct",
+    "school": "School / single sign-on", "other": "Other", "unknown": "Unknown"
+  },
+  "methods": {
+    "email": "School email (.edu or local equivalent)", "id": "Student ID", "enrollment": "Proof of enrollment",
+    "sso": "School account / SSO", "lookup": "Institution eligibility lookup", "third_party": "Third-party verification",
+    "age": "Age-based alternative", "manual": "Manual review", "school_access": "School-issued access",
+    "other": "Other", "unknown": "Unknown"
+  }
+}

@@ -1,0 +1,25 @@
+name: Report an incorrect or expired offer
+description: Flag a listing that needs review
+title: 'Offer correction: '
+body:
+  - type: markdown
+    attributes:
+      value: Use public links only. Leave out personal information, account details, credentials, student IDs, and enrollment documents.
+  - type: input
+    id: offer-id
+    attributes:
+      label: Offer ID
+      description: Copy the offer value from its share link.
+    validations:
+      required: true
+  - type: textarea
+    id: field
+    attributes:
+      label: Which field needs updating?
+      description: Describe the change in price, eligibility, verification, expiration date, or redemption link.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Supporting official source
